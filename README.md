@@ -81,6 +81,9 @@ python3 -m venv /tmp/tyler-resume-venv
 
 The generator writes `public/Tyler_Ingersoll_Resume.pdf`. It keeps recent roles
 in detail and condenses earlier roles; the web resume retains the full history.
+Netlify does not run it, so rerun it and commit the PDF after editing the resume
+content. It uses the site's typeface from `scripts/fonts/` and stops if the layout
+no longer fits two pages.
 
 
 ## Component workshop (Storybook)
