@@ -24,15 +24,7 @@
 
           <!-- Profile portrait -->
           <div class="hv2-hero__visual">
-            <img
-              class="hv2-hero__portrait"
-              src="/profile_glitch_subtle.webp"
-              alt="Tyler Ingersoll"
-              width="400"
-              height="400"
-              fetchpriority="high"
-              draggable="false"
-            />
+            <GlitchPortrait class="hv2-hero__portrait" alt="Tyler Ingersoll" />
           </div>
         </div>
       </div>
@@ -577,7 +569,6 @@ $hero-copy-gutter: clamp(2.5rem, 5vw, 4rem);
     height: auto;
     max-width: 400px;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
     border-radius: 50%;
 
     @include respond-to(sm) {

@@ -1,0 +1,55 @@
+// Print any page as dark text on white paper, whichever theme and mode is active.
+@media print {
+  html[data-theme],
+  html[data-theme][data-mode] {
+    --paper: #fff;
+    --panel: #fff;
+    --rule: #ccc;
+    --rule2: #999;
+    --amber: #1a1a1a;
+    --color-bg-deepest: #fff;
+    --color-bg-header: #fff;
+    --color-bg-primary: #fff;
+    --color-bg-secondary: #fff;
+    --color-bg-nav: #fff;
+    --color-bg-surface: #fff;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #333;
+    --color-text-muted: #555;
+    --color-border: #ccc;
+    --color-border-strong: #999;
+    --color-accent-line: #1a1a1a;
+    --color-link: #1a1a1a;
+  }
+
+  // Screen-only controls. The header stays so the page still carries the name.
+  header nav,
+  header .header__avatar,
+  .header__mobile-nav,
+  .masthead__right,
+  .masthead__mobile,
+  .theme-drawer,
+  .cmdk,
+  .skip-nav,
+  .resume-download,
+  .resume-intro__cta-wrap,
+  footer {
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  li,
+  p {
+    break-inside: avoid;
+  }
+}

@@ -318,7 +318,7 @@ watch(resumeContent, () => handleHash(route.hash));
 
   &:hover {
     background-color: var(--color-accent-line);
-    color: #0d1014;
+    color: var(--color-bg-primary);
   }
 
   &:focus-visible {

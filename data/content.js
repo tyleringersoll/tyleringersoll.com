@@ -12,7 +12,7 @@ export default {
       hero: {
         heading: "Hi, I’m Tyler",
         paragraphs: [
-          "I’m an engineering manager and frontend lead at Best Egg, a fintech company focused on consumer lending. My team works on customer verification, servicing, and authentication, and I still contribute daily to frontend code.",
+          "I’m a software engineering director and frontend lead at Best Egg, a fintech company focused on consumer lending. My team works on customer verification, servicing, and authentication, and I still contribute daily to frontend code.",
           "I’ve also played drums professionally for more than 30 years."
         ],
         cta: "View my resume",
@@ -203,8 +203,9 @@ export default {
       {
         heading: "Resume",
         headingLevel: 2,
+        pdfUrl: "/Tyler_Ingersoll_Resume.pdf",
         content: [
-          "I manage an engineering team at Best Egg and still write frontend code. I’ve been building for the web since 2000, starting with sites for my band and other Philadelphia bands. Along the way I’ve built a design system for Vanguard, instrument control interfaces for Agilent, high-traffic sites for Bank of America and Blue Cross Blue Shield Global, and internal systems for DuPont and Chemours."
+          "I manage an engineering team at Best Egg and still write frontend code. I’ve been building for the web since 2000, starting with sites for my band and other Philadelphia bands. Along the way I’ve helped build a design system at Vanguard and built instrument control interfaces for Agilent, high-traffic sites for Bank of America and Blue Cross Blue Shield Global, and internal systems for DuPont and Chemours."
         ],
         cta: {
           label: "View how this site was built",

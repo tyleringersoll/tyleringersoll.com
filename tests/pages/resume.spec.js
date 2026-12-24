@@ -195,11 +195,11 @@ describe("pages/resume", () => {
     const items = wrapper.findAll(".timeline-item");
     for (const item of items) {
       expect(item.classes()).toContain("timeline-item--expanded");
-      expect(item.find(".timeline-item__trigger").attributes("aria-expanded")).toBe("true");
+      expect(item.find(".timeline-item__button").attributes("aria-expanded")).toBe("true");
     }
-    await items[0].find(".timeline-item__trigger").trigger("click");
+    await items[0].find(".timeline-item__button").trigger("click");
     expect(items[0].classes()).not.toContain("timeline-item--expanded");
-    await items[0].find(".timeline-item__trigger").trigger("click");
+    await items[0].find(".timeline-item__button").trigger("click");
     expect(items[0].classes()).toContain("timeline-item--expanded");
   });
 

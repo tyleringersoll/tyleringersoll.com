@@ -25,18 +25,14 @@ export default defineNuxtPlugin(() => {
   const hasAnalyticsConsent = !needsConsent || (!forceConsentBanner && saved === 'granted');
   const bannerWillShow = needsConsent && (!saved || forceConsentBanner);
 
-  const grantedConsent = {
-    analytics_storage: 'granted',
-    ad_storage: 'granted',
-    ad_user_data: 'granted',
-    ad_personalization: 'granted',
-  };
-  const deniedConsent = {
-    analytics_storage: 'denied',
+  // The site runs no ads, so ad consent is denied everywhere. Only analytics varies.
+  const adConsent = {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   };
+  const grantedConsent = { ...adConsent, analytics_storage: 'granted' };
+  const deniedConsent = { ...adConsent, analytics_storage: 'denied' };
 
   gtag('consent', 'default', hasAnalyticsConsent
     ? grantedConsent

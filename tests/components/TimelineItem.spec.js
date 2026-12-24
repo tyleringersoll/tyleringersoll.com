@@ -44,14 +44,12 @@ describe("TimelineItem", () => {
       expect(wrapper.find(".timeline-item__content-wrapper").exists()).toBe(false);
     });
 
-    it("does not render the trigger as a button", async () => {
+    it("does not render a button", async () => {
       const wrapper = await mountSuspended(TimelineItem, {
         props: { title: "Role" },
       });
-      const trigger = wrapper.find(".timeline-item__trigger");
-      expect(trigger.attributes("role")).toBeUndefined();
-      expect(trigger.attributes("tabindex")).toBeUndefined();
-      expect(trigger.attributes("aria-expanded")).toBeUndefined();
+      expect(wrapper.find("button").exists()).toBe(false);
+      expect(wrapper.find("[aria-expanded]").exists()).toBe(false);
     });
 
     it("does not emit toggle on click when not expandable", async () => {
@@ -64,21 +62,23 @@ describe("TimelineItem", () => {
   });
 
   describe("expandable mode", () => {
-    it("sets role/tabindex/aria-expanded on the trigger", async () => {
+    it("renders a native button inside the heading", async () => {
       const wrapper = await mountSuspended(TimelineItem, {
-        props: { title: "Role", expandable: true, expanded: false },
+        props: { title: "Role", titleTag: "h3", expandable: true, expanded: false },
       });
-      const trigger = wrapper.find(".timeline-item__trigger");
-      expect(trigger.attributes("role")).toBe("button");
-      expect(trigger.attributes("tabindex")).toBe("0");
-      expect(trigger.attributes("aria-expanded")).toBe("false");
+      const button = wrapper.find("h3.timeline-item__title > button");
+      expect(button.text()).toBe("Role");
+      expect(button.attributes("type")).toBe("button");
+      expect(button.attributes("aria-expanded")).toBe("false");
+      // A heading nested inside a button loses its heading semantics.
+      expect(wrapper.find("button h3, [role='button'] h3").exists()).toBe(false);
     });
 
     it("reflects expanded state in aria-expanded and modifier class", async () => {
       const wrapper = await mountSuspended(TimelineItem, {
         props: { title: "Role", expandable: true, expanded: true },
       });
-      expect(wrapper.find(".timeline-item__trigger").attributes("aria-expanded")).toBe(
+      expect(wrapper.find(".timeline-item__button").attributes("aria-expanded")).toBe(
         "true"
       );
       expect(wrapper.classes()).toContain("timeline-item--expanded");
@@ -96,23 +96,7 @@ describe("TimelineItem", () => {
       const wrapper = await mountSuspended(TimelineItem, {
         props: { title: "Role", expandable: true },
       });
-      await wrapper.find(".timeline-item__trigger").trigger("click");
-      expect(wrapper.emitted("toggle")).toHaveLength(1);
-    });
-
-    it("emits toggle on Enter keydown", async () => {
-      const wrapper = await mountSuspended(TimelineItem, {
-        props: { title: "Role", expandable: true },
-      });
-      await wrapper.find(".timeline-item__trigger").trigger("keydown.enter");
-      expect(wrapper.emitted("toggle")).toHaveLength(1);
-    });
-
-    it("emits toggle on Space keydown", async () => {
-      const wrapper = await mountSuspended(TimelineItem, {
-        props: { title: "Role", expandable: true },
-      });
-      await wrapper.find(".timeline-item__trigger").trigger("keydown.space");
+      await wrapper.find(".timeline-item__button").trigger("click");
       expect(wrapper.emitted("toggle")).toHaveLength(1);
     });
 
