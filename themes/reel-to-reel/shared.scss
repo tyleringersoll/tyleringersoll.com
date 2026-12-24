@@ -391,10 +391,8 @@
     overflow: hidden;
     min-height: 300px;
 
-    img {
-      width: 100%;
+    .glitch-portrait {
       height: 100%;
-      object-fit: cover;
       filter: grayscale(1) contrast(1.06);
     }
   }
@@ -424,6 +422,7 @@
     }
     p:last-child { margin: 0; }
   }
+  .heroL > .link { margin-top: 26px; }
 
   .eng {
     display: grid;

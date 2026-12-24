@@ -23,14 +23,7 @@
         </div>
         <div class="heroR">
           <div class="portrait">
-            <img
-              src="/profile_glitch_subtle.webp"
-              alt="Tyler Ingersoll"
-              width="400"
-              height="400"
-              fetchpriority="high"
-              draggable="false"
-            />
+            <GlitchPortrait alt="Tyler Ingersoll" />
             <div class="cap">Fig. 01 — At the kit</div>
           </div>
         </div>
