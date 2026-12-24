@@ -6,13 +6,7 @@
       'timeline-item--expandable': expandable,
     }"
   >
-    <div
-      class="timeline-item__trigger"
-      v-bind="expandable ? { role: 'button', tabindex: 0, 'aria-expanded': expanded } : {}"
-      @click="expandable && $emit('toggle')"
-      @keydown.enter.prevent="expandable && $emit('toggle')"
-      @keydown.space.prevent="expandable && $emit('toggle')"
-    >
+    <div class="timeline-item__trigger">
       <div class="timeline-item__left">
         <span class="timeline-item__dates">{{ dates }}</span>
       </div>
@@ -24,7 +18,16 @@
           </span>
         </span>
       </div>
-      <component :is="titleTag" class="timeline-item__title" :id="titleId || undefined">{{ title }}</component>
+      <component :is="titleTag" class="timeline-item__title" :id="titleId || undefined">
+        <button
+          v-if="expandable"
+          type="button"
+          class="timeline-item__button"
+          :aria-expanded="expanded"
+          @click="$emit('toggle')"
+        >{{ title }}</button>
+        <template v-else>{{ title }}</template>
+      </component>
     </div>
     <div
       v-if="expandable"
@@ -72,9 +75,37 @@ defineEmits(["toggle"]);
   }
 
   &--expandable &__trigger {
+    position: relative;
+  }
+
+  // The heading wraps a real button; its ::after stretches over the whole row so
+  // the dates and icon stay clickable.
+  &__button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
     cursor: pointer;
-    user-select: none;
-    @include focus-visible;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: $color-highlight-5 solid 2px;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+    }
   }
 
   &__left {
@@ -244,6 +275,27 @@ defineEmits(["toggle"]);
   &__content--visible {
     grid-column: 3;
     grid-row: 2;
+  }
+
+  // Paper has no toggle: print every role in full, whatever is open on screen.
+  @media print {
+    &__trigger {
+      break-inside: avoid;
+      break-after: avoid;
+    }
+
+    &__content-wrapper,
+    &--expanded &__content-wrapper {
+      max-height: none;
+      opacity: 1;
+      overflow: visible;
+      visibility: visible;
+      transition: none;
+    }
+
+    &__icon {
+      display: none;
+    }
   }
 }
 </style>

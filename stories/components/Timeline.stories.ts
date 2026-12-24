@@ -37,7 +37,7 @@ export default {
     titleId: { description: "Optional stable anchor for deep links." },
     expandable: {
       description:
-        "Adds button semantics, Enter/Space handling, and a disclosure icon.",
+        "Puts a native button inside the heading and adds a disclosure icon.",
     },
     expanded: {
       description: "Parent-owned open state; toggle requests a change.",
